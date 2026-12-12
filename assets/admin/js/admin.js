@@ -150,7 +150,7 @@ PTTabs.ListViews.Abstract = Backbone.View.extend( {
 	appendOne: function ( item ) {
 		var renderedItem = new this.itemView( {
 			model:        item,
-			templateHTML: jQuery( this.itemTemplate + this.widgetId ).html()
+			templateHTML: this.itemTemplate
 		} ).render();
 
 		var currentWidgetId = this.widgetId;
@@ -181,7 +181,7 @@ _.extend( PTTabs.ListViews, {
 
 			var renderedItem = new this.itemView( {
 				model:        item,
-				templateHTML: jQuery( this.itemTemplate + this.widgetId ).html()
+				templateHTML: this.itemTemplate
 			} ).render();
 
 			var currentWidgetId = this.widgetId;
@@ -193,7 +193,7 @@ _.extend( PTTabs.ListViews, {
 
 			// Setup the Page Builder layout builder
 			if(typeof jQuery.fn.soPanelsSetupBuilderWidget != 'undefined' && !jQuery('body').hasClass('wp-customizer')) {
-				jQuery( "#siteorigin-page-builder-widget-" + item.attributes.builder_id ).soPanelsSetupBuilderWidget();
+				renderedItem.$( '.siteorigin-page-builder-widget' ).soPanelsSetupBuilderWidget();
 			}
 
 			return this;
@@ -222,21 +222,22 @@ _.extend( PTTabs.Utils, {
 
 	/**
 	 * Function which adds the existing tabs to the DOM
-	 * @param  {json} tabsJSON
+	 * @param  {jQuery} $list
 	 * @param  {string} widgetId ID of widget from PHP $this->id
+	 * @param  {string} templateHTML
 	 * @return {void}
 	 */
-	repopulateTabs: function ( tabsJSON, widgetId ) {
+	repopulateTabs: function ( $list, widgetId, templateHTML ) {
 		var parameters = {
-			el:           '#tabs-' + widgetId,
+			el:           $list,
 			widgetId:     widgetId,
 			itemsClass:   '.tabs',
-			itemTemplate: '#js-pt-tab-',
+			itemTemplate: templateHTML,
 			itemsModel:   PTTabs.Models.Tab,
 			itemView:     PTTabs.Views.Tab,
 		};
 
-		this.repopulateGeneric( PTTabs.ListViews.Tabs, parameters, tabsJSON, widgetId );
+		this.repopulateGeneric( PTTabs.ListViews.Tabs, parameters, $list.data( 'ptTabsRows' ), widgetId );
 	},
 
 	/**
@@ -253,10 +254,17 @@ _.extend( PTTabs.Utils, {
 				return;
 			}
 
+			// The block editor can fire widget-added while the form is detached.
+			var templateHTML = $list.siblings( '#js-pt-tab-' + widgetId ).html();
+
+			if ( ! templateHTML ) {
+				return;
+			}
+
+			PTTabs.Utils.repopulateTabs( $list, widgetId, templateHTML );
+
 			$list.data( 'ptTabsReady', true );
 			$list.append( jQuery( '<input type="hidden" value="1" />' ).attr( 'name', $list.attr( 'data-pt-tabs-ready-name' ) ) );
-
-			PTTabs.Utils.repopulateTabs( $list.data( 'ptTabsRows' ), widgetId );
 
 			// Make tabs settings sortable.
 			$list.find( '.js-pt-sortable-tabs' ).sortable({
