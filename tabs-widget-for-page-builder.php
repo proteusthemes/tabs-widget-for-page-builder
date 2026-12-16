@@ -8,8 +8,13 @@ Author: ProteusThemes
 Author URI: http://www.proteusthemes.com
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl.html
-Text domain: tabs-widget-for-page-builder
+Text Domain: tabs-widget-for-page-builder
+Domain Path: /languages
 */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 // Path/URL to root of this plugin, with trailing slash
@@ -39,8 +44,6 @@ class PT_Tabs {
 	 */
 	function setup_this_plugin() {
 		if ( defined( 'SITEORIGIN_PANELS_VERSION' ) ) {
-			load_plugin_textdomain( 'tabs-widget-for-page-builder', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-
 			// actions to fire once we know, that Page Builder by SiteOrigin plugin is active
 			add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_js_css' ), 20 );
 			add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_js_css' ), 20 );
@@ -58,12 +61,12 @@ class PT_Tabs {
 	function admin_enqueue_js_css() {
 		if ( 'mustache-js' === $this->enqueue_admin_scripts['mustache-js'] ) {
 			// Register mustache.js
-			wp_register_script( 'mustache-js', PT_TABS_URL . 'bower_components/mustache.js/mustache.min.js' );
+			wp_register_script( 'mustache-js', PT_TABS_URL . 'bower_components/mustache.js/mustache.min.js', array(), '2.2.1', false );
 		}
 
 		if ( $this->enqueue_admin_scripts['admin-js'] ) {
 			// Enqueue admin JS
-			wp_enqueue_script( 'pt-tabs-admin-js', PT_TABS_URL . 'assets/admin/js/admin.js', array( 'jquery', 'underscore', 'backbone', 'jquery-ui-sortable', $this->enqueue_admin_scripts['mustache-js'] ), PT_TABS_VERSION );
+			wp_enqueue_script( 'pt-tabs-admin-js', PT_TABS_URL . 'assets/admin/js/admin.js', array( 'jquery', 'underscore', 'backbone', 'jquery-ui-sortable', $this->enqueue_admin_scripts['mustache-js'] ), PT_TABS_VERSION, false );
 		}
 
 		// Enqueue admin CSS
@@ -79,7 +82,7 @@ class PT_Tabs {
 	function enqueue_js_css() {
 		if ( $this->enqueue_frontend_scripts['main-js'] ) {
 			// Main JS (selected Bootstrap JS parts)
-			wp_enqueue_script( 'pt-tabs-main-js', PT_TABS_URL . 'assets/js/main.min.js', array( 'jquery' ), PT_TABS_VERSION );
+			wp_enqueue_script( 'pt-tabs-main-js', PT_TABS_URL . 'assets/js/main.min.js', array( 'jquery' ), PT_TABS_VERSION, false );
 		}
 
 		if ( $this->enqueue_frontend_scripts['main-css'] ) {

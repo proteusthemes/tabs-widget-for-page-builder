@@ -1,7 +1,7 @@
 # Tabs Widget for Page Builder #
 **Contributors:** capuderg, cyman, proteusthemes  
-**Tags:** tabs, widget, Page Builder by SiteOrigin, SiteOrigin, Bootstrap, ProteusThemes  
-**Requires at least:** 4.0.0  
+**Tags:** tabs, widget, Page Builder by SiteOrigin, SiteOrigin, Bootstrap  
+**Requires at least:** 4.6  
 **Tested up to:** 7.2  
 **Stable tag:** 1.2.3  
 **License:** GPLv3 or later  
