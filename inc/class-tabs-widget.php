@@ -3,6 +3,10 @@
  * Tabs widget - using the Page Builder layout builder
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 	class PT_Tabs_Widget extends WP_Widget {
 
@@ -46,7 +50,7 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 			// Should we use the older Twitter Bootstrap tabs layout?
 			$older_bootstrap_layout = apply_filters( 'pt-tabs/use_older_bootstrap_layout', false );
 
-			echo $args['before_widget'];
+			echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme-supplied widget wrapper markup.
 			?>
 			<div class="pt-tabs">
 				<?php if ( ! empty( $instance['widget_title'] ) ) : ?>
@@ -68,7 +72,7 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 					<div class="pt-tabs__content  tab-content">
 					<?php foreach ( $items as $item ) : ?>
 						<div class="tab-pane  fade<?php echo empty( $item['active'] ) ? '' : '  in  active'; ?>" id="tab-<?php echo esc_attr( $item['tab_id']  ); ?>" role="tabpanel">
-							<?php echo siteorigin_panels_render( 'w'.$item['builder_id'], true, $item['panels_data'] ); ?>
+							<?php echo siteorigin_panels_render( 'w'.$item['builder_id'], true, $item['panels_data'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Page Builder's rendered layout HTML. ?>
 						</div>
 					<?php endforeach; ?>
 					</div>
@@ -76,7 +80,7 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 			</div>
 
 			<?php
-			echo $args['after_widget'];
+			echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme-supplied widget wrapper markup.
 		}
 
 		/**
@@ -237,14 +241,14 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 				</div>
 				<div class="pt-tab-setting__content">
 					<p>
-						<label for="<?php echo esc_attr( $this->get_field_id( 'items' ) ); ?>-{{id}}-title"><?php _ex( 'Tab title:', 'backend', 'tabs-widget-for-page-builder' ); ?></label>
+						<label for="<?php echo esc_attr( $this->get_field_id( 'items' ) ); ?>-{{id}}-title"><?php echo esc_html_x( 'Tab title:', 'backend', 'tabs-widget-for-page-builder' ); ?></label>
 						<input class="widefat  js-pt-tab-setting-title" id="<?php echo esc_attr( $this->get_field_id( 'items' ) ); ?>-{{id}}-title" name="<?php echo esc_attr( $this->get_field_name( 'items' ) ); ?>[{{id}}][title]" type="text" value="{{title}}" />
 					</p>
 
-					<label><?php _ex( 'Tab content:', 'backend', 'tabs-widget-for-page-builder' ); ?></label>
+					<label><?php echo esc_html_x( 'Tab content:', 'backend', 'tabs-widget-for-page-builder' ); ?></label>
 					<div class="siteorigin-page-builder-widget siteorigin-panels-builder siteorigin-panels-builder--pt-tabs" id="siteorigin-page-builder-widget-{{builder_id}}" data-builder-id="{{builder_id}}" data-type="layout_widget">
 						<p>
-							<a href="#" class="button-secondary siteorigin-panels-display-builder" ><?php _e('Open Builder', 'tabs-widget-for-page-builder') ?></a>
+							<a href="#" class="button-secondary siteorigin-panels-display-builder" ><?php esc_html_e('Open Builder', 'tabs-widget-for-page-builder') ?></a>
 						</p>
 
 						<input type="hidden" data-panels-filter="json_parse" value="{{panels_data}}" class="panels-data" name="<?php echo esc_attr( $this->get_field_name( 'items' ) ); ?>[{{id}}][panels_data]" />
@@ -253,7 +257,7 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 					<p>
 						<input name="<?php echo esc_attr( $this->get_field_name( 'items' ) ); ?>[{{id}}][builder_id]" type="hidden" value="{{stored_builder_id}}" />
 						<input name="<?php echo esc_attr( $this->get_field_name( 'items' ) ); ?>[{{id}}][id]" class="js-pt-tab-id" type="hidden" value="{{id}}" />
-						<a href="#" class="pt-remove-tab  js-pt-remove-tab"><span class="dashicons dashicons-dismiss"></span> <?php _ex( 'Remove tab', 'backend', 'tabs-widget-for-page-builder' ); ?></a>
+						<a href="#" class="pt-remove-tab  js-pt-remove-tab"><span class="dashicons dashicons-dismiss"></span> <?php echo esc_html_x( 'Remove tab', 'backend', 'tabs-widget-for-page-builder' ); ?></a>
 					</p>
 				</div>
 			</div>
@@ -265,7 +269,7 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 			data-pt-tabs-ready-name="<?php echo esc_attr( $this->get_field_name( 'items_ready' ) ); ?>">
 			<div class="tabs  js-pt-sortable-tabs"></div>
 			<p>
-				<a href="#" class="button  js-pt-add-tab"><?php _ex( 'Add new tab', 'backend', 'tabs-widget-for-page-builder' ); ?></a>
+				<a href="#" class="button  js-pt-add-tab"><?php echo esc_html_x( 'Add new tab', 'backend', 'tabs-widget-for-page-builder' ); ?></a>
 			</p>
 		</div>
 
