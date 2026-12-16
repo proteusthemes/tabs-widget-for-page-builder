@@ -3,7 +3,7 @@ Contributors: capuderg, cyman, proteusthemes
 Tags: tabs, widget, Page Builder by SiteOrigin, SiteOrigin, Bootstrap
 Requires at least: 4.6
 Tested up to: 7.2
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv3 or later
 
 Adds a "Tabs for Page Builder" widget, which can be used in Page Builder by SiteOrigin editor.
@@ -27,6 +27,15 @@ Upload the Tabs Widget for Page Builder plugin to your WordPress site, Activate 
 Once you activate it, the "Tabs Widget for Page Builder" widget will be available in your Page Builder editor.
 
 == Changelog ==
+
+= 1.2.4 =
+*15 December 2026*
+
+* Fixed an error that could keep a Tabs widget from loading its tabs in the block Widgets editor and the Customizer.
+* Security hardening.
+* The plugin now requires WordPress 4.6 or later.
+* Translations are now loaded by WordPress itself. If you keep a custom translation file in the plugin's `languages` folder and use a WordPress version older than 6.8, move the file to `wp-content/languages/plugins/`.
+* Tested with WP 7.2.
 
 = 1.2.3 =
 *3 October 2026*
