@@ -1,7 +1,7 @@
 require.config( {
 	paths: {
-		util:       'node_modules/bootstrap/dist/js/umd/util',
-		tab:        'node_modules/bootstrap/dist/js/umd/tab',
+		util:       'assets/js/bootstrap/util',
+		tab:        'assets/js/bootstrap/tab',
 	},
 } );
 

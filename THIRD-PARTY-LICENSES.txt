@@ -20,7 +20,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ========================================================================
 Bootstrap 4.0.0-alpha.2
-part of assets/js/main.min.js, assets/css/style.css, and assets/css/style.min.css
+assets/js/bootstrap/, and part of assets/js/main.min.js, assets/css/style.css, and assets/css/style.min.css
 https://getbootstrap.com
 ========================================================================
 
