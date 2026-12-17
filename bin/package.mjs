@@ -13,6 +13,7 @@ for (const name of [
 	...files,
 	'readme.txt',
 	'LICENSE.txt',
+	'THIRD-PARTY-LICENSES.txt',
 	'assets/admin',
 	'assets/css',
 	'assets/js',

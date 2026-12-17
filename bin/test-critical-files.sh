@@ -11,6 +11,7 @@ function testRequiredFiles {
 		tabs-widget-for-page-builder.php
 		readme.txt
 		LICENSE.txt
+		THIRD-PARTY-LICENSES.txt
 		assets/admin/css/admin.css
 		assets/admin/js/admin.js
 		assets/admin/js/mustache.min.js

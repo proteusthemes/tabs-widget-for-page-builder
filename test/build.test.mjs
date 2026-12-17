@@ -45,10 +45,10 @@ function files(directory, prefix = '') {
 test('packaging includes release files, excludes development and hidden files, and removes stale output', (t) => {
 	const directory = fixture(t, 'package.mjs');
 	const included = [
-		`${slug}.php`, 'uninstall.php', 'readme.txt', 'LICENSE.txt', 'assets/admin/css/admin.css',
-		'assets/admin/js/admin.js', 'assets/admin/js/mustache.min.js', 'assets/css/style.min.css',
-		'assets/js/nested/main.min.js', 'inc/nested/widget.php', `languages/${slug}.pot`,
-		'languages/fr_FR.po', 'languages/fr_FR.mo',
+		`${slug}.php`, 'uninstall.php', 'readme.txt', 'LICENSE.txt', 'THIRD-PARTY-LICENSES.txt',
+		'assets/admin/css/admin.css', 'assets/admin/js/admin.js', 'assets/admin/js/mustache.min.js',
+		'assets/css/style.min.css', 'assets/js/nested/main.min.js', 'inc/nested/widget.php',
+		`languages/${slug}.pot`, 'languages/fr_FR.po', 'languages/fr_FR.mo',
 	].sort();
 	for (const name of included) write(directory, name);
 	for (const name of [
@@ -74,9 +74,8 @@ test('packaging includes release files, excludes development and hidden files, a
 test('packaging fails when a required source directory is missing', (t) => {
 	const directory = fixture(t, 'package.mjs');
 	for (const name of [
-		`${slug}.php`, 'readme.txt', 'LICENSE.txt', 'assets/admin/admin.css', 'assets/css/style.min.css',
-		'assets/js/main.min.js',
-		'inc/widget.php',
+		`${slug}.php`, 'readme.txt', 'LICENSE.txt', 'THIRD-PARTY-LICENSES.txt', 'assets/admin/admin.css',
+		'assets/css/style.min.css', 'assets/js/main.min.js', 'inc/widget.php',
 	]) {
 		write(directory, name);
 	}
