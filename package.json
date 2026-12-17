@@ -2,7 +2,7 @@
   "name": "tabs-widget-for-page-builder",
   "private": true,
   "engines": {
-    "node": ">=26"
+    "node": "^26"
   },
   "browserslist": [
     "last 2 versions",
