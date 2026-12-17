@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 
 copyFileSync(`${root}node_modules/mustache/mustache.min.js`, `${root}assets/admin/js/mustache.min.js`);
+for (const name of ['util.js', 'tab.js']) {
+	copyFileSync(`${root}node_modules/bootstrap/dist/js/umd/${name}`, `${root}assets/js/bootstrap/${name}`);
+}
 
 requirejs.optimize({
 	baseUrl: root,

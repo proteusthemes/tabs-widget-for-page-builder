@@ -17,6 +17,8 @@ function testRequiredFiles {
 		assets/admin/js/mustache.min.js
 		assets/css/style.min.css
 		assets/js/main.min.js
+		assets/js/bootstrap/util.js
+		assets/js/bootstrap/tab.js
 		inc/class-tabs-widget.php
 		languages/tabs-widget-for-page-builder.pot
 	)

@@ -13,7 +13,7 @@ Run `npm run build` to compile the CSS and JS, regenerate translations and `read
 Individual commands:
 
 - `npm run css`: compile `assets/sass/style.scss` to `assets/css/style.css` with Sass, importing Bootstrap's Sass from `node_modules/bootstrap/scss`, then minify it to `assets/css/style.min.css` with PostCSS and cssnano.
-- `npm run js`: bundle `assets/js/main.js`, Bootstrap's tab script, and the almond loader from `node_modules/` into `assets/js/main.min.js` with the RequireJS optimizer, and copy the minified Mustache from `node_modules/` to `assets/admin/js/mustache.min.js`.
+- `npm run js`: copy Bootstrap's `util.js` and `tab.js` from `node_modules/` to `assets/js/bootstrap/` and the minified Mustache to `assets/admin/js/mustache.min.js`, then bundle `assets/js/main.js`, those two Bootstrap scripts, and the almond loader from `node_modules/` into `assets/js/main.min.js` with the RequireJS optimizer.
 - `npm run i18n`: extract PHP strings into the tracked POT, update existing PO translations, and compile MO files with WP-CLI. POT timestamps are blank to avoid changes from running the build again. Keep human-edited PO files tracked; compiled MO files are ignored and included in the package when present.
 - `npm run readme`: regenerate `readme.md` from `readme.txt`. Edit `readme.txt` rather than the generated Markdown.
 - `npm run package`: replace the output directory using root PHP files, `readme.txt`, `LICENSE.txt`, `THIRD-PARTY-LICENSES.txt`, `assets/admin/`, `assets/css/`, `assets/js/`, `inc/`, and `languages/`. Hidden files, the Sass source, the screenshots, and development tooling are excluded. Run the full build before preparing a release.
@@ -21,7 +21,7 @@ Individual commands:
 - `npm run lint`: check build-script syntax.
 - `npm run test:package`: check the packaged plugin's required files.
 
-The compiled CSS and JS under `assets/` and the copy of Mustache are committed, and the plugin loads `style.min.css`, `main.min.js`, and `mustache.min.js`. Commit the rebuilt files with any change to the Sass or JS source.
+The compiled CSS and JS under `assets/` and the copies of Mustache and Bootstrap's scripts are committed, and the plugin loads `style.min.css`, `main.min.js`, and `mustache.min.js`. `assets/js/main.js` and `assets/js/bootstrap/` ship as the readable source of `main.min.js`. Commit the rebuilt files with any change to the Sass or JS source.
 
 Sass stays on the 1.x line because Bootstrap 4 alpha's Sass uses `/` for division, which Sass 2 removed. The `css` script silences the deprecation warnings that Bootstrap's Sass and the stylesheet's `@import` rules emit. The almond loader is pinned to 0.3.1 in `package.json` because later 0.3 releases normalize module names differently, which changes `main.min.js`.
 
