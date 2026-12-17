@@ -13,11 +13,9 @@ function testRequiredFiles {
 		LICENSE.txt
 		assets/admin/css/admin.css
 		assets/admin/js/admin.js
+		assets/admin/js/mustache.min.js
 		assets/css/style.min.css
 		assets/js/main.min.js
-		bower_components/mustache.js/mustache.min.js
-		bower_components/bootstrap/dist/js/umd/util.js
-		bower_components/bootstrap/dist/js/umd/tab.js
 		inc/class-tabs-widget.php
 		languages/tabs-widget-for-page-builder.pot
 	)

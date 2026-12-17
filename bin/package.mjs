@@ -16,9 +16,6 @@ for (const name of [
 	'assets/admin',
 	'assets/css',
 	'assets/js',
-	'bower_components/mustache.js/mustache.min.js',
-	'bower_components/bootstrap/dist/js/umd/util.js',
-	'bower_components/bootstrap/dist/js/umd/tab.js',
 	'inc',
 	'languages',
 ]) {

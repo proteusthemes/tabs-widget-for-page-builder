@@ -2,14 +2,9 @@
 
 ## Setup
 
-Build tooling requires Node.js 26, npm, Bower, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for the build commands.
+Build tooling requires Node.js 26, npm, PHP, and WP-CLI 2.12 with the bundled i18n commands. WP-CLI 3 rewrites `PO-Revision-Date` in every PO file on each build, so the release workflow pins 2.12.0. Install WP-CLI using the [official instructions](https://make.wordpress.org/cli/handbook/guides/installing/). No WordPress installation or database is needed for the build commands.
 
-```bash
-npm ci
-bower install
-```
-
-`bin/install-deps.sh` checks WP-CLI, installs Bower globally, and runs `bower install` and `npm ci`, which is what the release workflow uses.
+Run `bash bin/install-deps.sh` to check WP-CLI and run `npm ci`, which is what the release workflow does.
 
 ## Build
 
@@ -17,18 +12,18 @@ Run `npm run build` to compile the CSS and JS, regenerate translations and `read
 
 Individual commands:
 
-- `npm run css`: compile `assets/sass/style.scss` to `assets/css/style.css` with Sass, importing Bootstrap's Sass from `bower_components/bootstrap/scss`, then minify it to `assets/css/style.min.css` with PostCSS and cssnano.
-- `npm run js`: bundle `assets/js/main.js`, Bootstrap's tab script, and the almond loader from `bower_components/` into `assets/js/main.min.js` with the RequireJS optimizer.
+- `npm run css`: compile `assets/sass/style.scss` to `assets/css/style.css` with Sass, importing Bootstrap's Sass from `node_modules/bootstrap/scss`, then minify it to `assets/css/style.min.css` with PostCSS and cssnano.
+- `npm run js`: bundle `assets/js/main.js`, Bootstrap's tab script, and the almond loader from `node_modules/` into `assets/js/main.min.js` with the RequireJS optimizer, and copy the minified Mustache from `node_modules/` to `assets/admin/js/mustache.min.js`.
 - `npm run i18n`: extract PHP strings into the tracked POT, update existing PO translations, and compile MO files with WP-CLI. POT timestamps are blank to avoid changes from running the build again. Keep human-edited PO files tracked; compiled MO files are ignored and included in the package when present.
 - `npm run readme`: regenerate `readme.md` from `readme.txt`. Edit `readme.txt` rather than the generated Markdown.
-- `npm run package`: replace the output directory using root PHP files, `readme.txt`, `LICENSE.txt`, `assets/admin/`, `assets/css/`, `assets/js/`, `inc/`, `languages/`, and three files from `bower_components/` (Mustache and Bootstrap's `util.js` and `tab.js`). Hidden files, the Sass source, the screenshots, and development tooling are excluded. Run the full build before preparing a release.
+- `npm run package`: replace the output directory using root PHP files, `readme.txt`, `LICENSE.txt`, `assets/admin/`, `assets/css/`, `assets/js/`, `inc/`, and `languages/`. Hidden files, the Sass source, the screenshots, and development tooling are excluded. Run the full build before preparing a release.
 - `npm test`: run build-tool regression tests.
 - `npm run lint`: check build-script syntax.
 - `npm run test:package`: check the packaged plugin's required files.
 
-The compiled CSS and JS under `assets/` are committed, and the plugin loads `style.min.css` and `main.min.js`. Commit the rebuilt files with any change to the Sass or JS source.
+The compiled CSS and JS under `assets/` and the copy of Mustache are committed, and the plugin loads `style.min.css`, `main.min.js`, and `mustache.min.js`. Commit the rebuilt files with any change to the Sass or JS source.
 
-Sass stays on the 1.x line because Bootstrap 4 alpha's Sass uses `/` for division, which Sass 2 removed. The `css` script silences the deprecation warnings that Bootstrap's Sass and the stylesheet's `@import` rules emit. The almond loader is pinned to 0.3.1 in `bower.json` because later 0.3 releases normalize module names differently, which changes `main.min.js`.
+Sass stays on the 1.x line because Bootstrap 4 alpha's Sass uses `/` for division, which Sass 2 removed. The `css` script silences the deprecation warnings that Bootstrap's Sass and the stylesheet's `@import` rules emit. The almond loader is pinned to 0.3.1 in `package.json` because later 0.3 releases normalize module names differently, which changes `main.min.js`.
 
 Translation extraction uses the explicit `tabs-widget-for-page-builder` slug so worktree names cannot change the text domain. New PHP translation calls must include that domain; builds don't rewrite PHP source to add or replace domains.
 

@@ -46,16 +46,15 @@ test('packaging includes release files, excludes development and hidden files, a
 	const directory = fixture(t, 'package.mjs');
 	const included = [
 		`${slug}.php`, 'uninstall.php', 'readme.txt', 'LICENSE.txt', 'assets/admin/css/admin.css',
-		'assets/admin/js/admin.js', 'assets/css/style.min.css', 'assets/js/nested/main.min.js',
-		'bower_components/mustache.js/mustache.min.js', 'bower_components/bootstrap/dist/js/umd/util.js',
-		'bower_components/bootstrap/dist/js/umd/tab.js', 'inc/nested/widget.php', `languages/${slug}.pot`,
+		'assets/admin/js/admin.js', 'assets/admin/js/mustache.min.js', 'assets/css/style.min.css',
+		'assets/js/nested/main.min.js', 'inc/nested/widget.php', `languages/${slug}.pot`,
 		'languages/fr_FR.po', 'languages/fr_FR.mo',
 	].sort();
 	for (const name of included) write(directory, name);
 	for (const name of [
 		'.private.php', 'assets/.hidden', 'assets/sass/style.scss', 'assets/screenshot-1.png',
-		'bower_components/mustache.js/mustache.js', 'bower_components/bootstrap/scss/_nav.scss',
-		'bower_components/almond/almond.js', 'inc/.private/widget.php',
+		'node_modules/mustache/mustache.min.js', 'node_modules/bootstrap/dist/js/umd/tab.js',
+		'node_modules/almond/almond.js', 'inc/.private/widget.php',
 		'languages/.hidden/catalog.po', 'package.json', 'readme.md', 'test/fixture.php',
 		`${slug}/stale.php`, `${slug}/assets/removed.css`,
 	]) write(directory, name);
@@ -76,8 +75,7 @@ test('packaging fails when a required source directory is missing', (t) => {
 	const directory = fixture(t, 'package.mjs');
 	for (const name of [
 		`${slug}.php`, 'readme.txt', 'LICENSE.txt', 'assets/admin/admin.css', 'assets/css/style.min.css',
-		'assets/js/main.min.js', 'bower_components/mustache.js/mustache.min.js',
-		'bower_components/bootstrap/dist/js/umd/util.js', 'bower_components/bootstrap/dist/js/umd/tab.js',
+		'assets/js/main.min.js',
 		'inc/widget.php',
 	]) {
 		write(directory, name);

@@ -10,7 +10,7 @@
   ],
   "scripts": {
     "build": "npm run css && npm run js && npm run i18n && npm run readme && npm run package && npm run test:package",
-    "css": "sass --no-source-map --quiet-deps --silence-deprecation=import --load-path bower_components/bootstrap/scss assets/sass/style.scss assets/css/style.css && postcss assets/css/style.css --use cssnano --no-map -o assets/css/style.min.css",
+    "css": "sass --no-source-map --quiet-deps --silence-deprecation=import --load-path node_modules/bootstrap/scss assets/sass/style.scss assets/css/style.css && postcss assets/css/style.css --use cssnano --no-map -o assets/css/style.min.css",
     "js": "node bin/js.mjs",
     "i18n": "node bin/i18n.mjs",
     "readme": "node bin/readme.mjs",
@@ -20,7 +20,10 @@
     "lint": "node --check bin/i18n.mjs && node --check bin/js.mjs && node --check bin/package.mjs && node --check bin/readme.mjs && bash -n bin/install-deps.sh && bash -n bin/test-critical-files.sh && bash -n bin/deploy-plugin.sh"
   },
   "devDependencies": {
+    "almond": "0.3.1",
+    "bootstrap": "4.0.0-alpha.2",
     "cssnano": "^10.1.1",
+    "mustache": "2.2.1",
     "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
     "requirejs": "^2.3.8",
