@@ -1,7 +1,7 @@
 require.config( {
 	paths: {
-		util:       'bower_components/bootstrap/dist/js/umd/util',
-		tab:        'bower_components/bootstrap/dist/js/umd/tab',
+		util:       'node_modules/bootstrap/dist/js/umd/util',
+		tab:        'node_modules/bootstrap/dist/js/umd/tab',
 	},
 } );
 

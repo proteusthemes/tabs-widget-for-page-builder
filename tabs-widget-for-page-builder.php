@@ -61,7 +61,7 @@ class PT_Tabs {
 	function admin_enqueue_js_css() {
 		if ( 'mustache-js' === $this->enqueue_admin_scripts['mustache-js'] ) {
 			// Register mustache.js
-			wp_register_script( 'mustache-js', PT_TABS_URL . 'bower_components/mustache.js/mustache.min.js', array(), '2.2.1', false );
+			wp_register_script( 'mustache-js', PT_TABS_URL . 'assets/admin/js/mustache.min.js', array(), '2.2.1', false );
 		}
 
 		if ( $this->enqueue_admin_scripts['admin-js'] ) {

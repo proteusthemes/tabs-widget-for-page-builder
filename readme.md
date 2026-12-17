@@ -94,10 +94,10 @@ Also make sure that you have the latest version of this Tabs widget plugin.
 ## Screenshots ##
 
 ### 1. Front-end display of the widget. ###
-![Front-end display of the widget.](http://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-1.png)
+![Front-end display of the widget.](https://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-1.png)
 
 ### 2. Front-end display of the widget in the theme Beauty by ProteusThemes. ###
-![Front-end display of the widget in the theme Beauty by ProteusThemes.](http://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-2.png)
+![Front-end display of the widget in the theme Beauty by ProteusThemes.](https://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-2.png)
 
 ### 3. Widget back-end. ###
-![Widget back-end.](http://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-3.png)
+![Widget back-end.](https://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-3.png)
