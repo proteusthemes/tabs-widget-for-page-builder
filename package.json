@@ -3,7 +3,7 @@
   "devDependencies": {
     "autoprefixer": "^6.0.3",
     "cssnano": "^3.4.0",
-    "grunt": "~0.4.1",
+    "grunt": "^1.6.3",
     "grunt-contrib-clean": "^0.7.0",
     "grunt-contrib-compass": "^1.0",
     "grunt-contrib-compress": "^0.14.0",
