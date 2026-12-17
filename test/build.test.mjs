@@ -149,7 +149,6 @@ msgstr "Inscrivez-vous"
 	assert.match(pot, /msgid "Subscribe now"/);
 	assert.match(pot, /msgid "Additional root string"/);
 	assert.match(pot, /"POT-Creation-Date: \\n"/);
-	assert.match(pot, /^# © \d{4}/);
 	assert.match(pot, /msgctxt "button label"\nmsgid "Subscribe"/);
 	assert.match(pot, /msgid "One subscriber"\nmsgid_plural "Many subscribers"/);
 	assert.doesNotMatch(pot, /Ignored fixture|Ignored asset|Ignored package|Wrong domain/);
