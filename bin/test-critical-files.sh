@@ -6,7 +6,7 @@
 # - 2: folder missing
 
 function testRequiredFiles {
-	parentFolder='./'
+	parentFolder="${1:-./}"
 	requiredFiles=(
 		tabs-widget-for-page-builder.php
 		readme.txt
@@ -51,5 +51,5 @@ function testRequiredFiles {
 }
 
 # call and unset
-testRequiredFiles
+testRequiredFiles "$@"
 unset testRequiredFiles

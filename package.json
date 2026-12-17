@@ -1,18 +1,29 @@
 {
+  "name": "tabs-widget-for-page-builder",
   "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 1%"
+  ],
+  "scripts": {
+    "build": "npm run css && npm run js && npm run i18n && npm run readme && npm run package && npm run test:package",
+    "css": "sass --no-source-map --quiet-deps --silence-deprecation=import --load-path bower_components/bootstrap/scss assets/sass/style.scss assets/css/style.css && postcss assets/css/style.css --use cssnano --no-map -o assets/css/style.min.css",
+    "js": "node bin/js.mjs",
+    "i18n": "node bin/i18n.mjs",
+    "readme": "node bin/readme.mjs",
+    "package": "node bin/package.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:package": "bash bin/test-critical-files.sh tabs-widget-for-page-builder",
+    "lint": "node --check bin/i18n.mjs && node --check bin/js.mjs && node --check bin/package.mjs && node --check bin/readme.mjs && bash -n bin/install-deps.sh && bash -n bin/test-critical-files.sh && bash -n bin/deploy-plugin.sh"
+  },
   "devDependencies": {
-    "autoprefixer": "^6.0.3",
-    "cssnano": "^3.4.0",
-    "grunt": "^1.6.3",
-    "grunt-contrib-clean": "^0.7.0",
-    "grunt-contrib-compass": "^1.0",
-    "grunt-contrib-compress": "^0.14.0",
-    "grunt-contrib-copy": "^0.8.2",
-    "grunt-contrib-requirejs": "^0.4.4",
-    "grunt-po2mo": "^0.1.2",
-    "grunt-postcss": "^0.6.0",
-    "grunt-wp-i18n": "^0.5.1",
-    "load-grunt-tasks": "^3.1.0",
-    "grunt-wp-readme-to-markdown": "^1.0.0"
+    "cssnano": "^10.1.1",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "requirejs": "^2.3.8",
+    "sass": "^1.109.0"
   }
 }
