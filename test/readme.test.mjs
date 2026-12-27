@@ -19,7 +19,6 @@ test('converts the plugin readme while preserving metadata, prose, and inline co
     assert.ok(markdown.includes(`### ${heading[1]} ###\n`));
   }
   assert.ok(markdown.includes("`add_filter( 'pt-tabs/use_older_bootstrap_layout', '__return_true' );`"));
-  assert.ok(markdown.includes('[More details about this plugin can be found in this post](http://gregorcapuder.com/tabs-widget-for-page-builder/).\n'));
   assert.ok(markdown.includes('* Initial version of the plugin\n'));
   assert.equal((markdown.match(/!\[/g) || []).length, 3);
   assert.ok(markdown.includes('![Front-end display of the widget.](https://ps.w.org/tabs-widget-for-page-builder/assets/screenshot-1.png)'));

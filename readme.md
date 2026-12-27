@@ -3,7 +3,7 @@
 **Tags:** tabs, widget, Page Builder by SiteOrigin, SiteOrigin, Bootstrap  
 **Requires at least:** 4.6  
 **Tested up to:** 7.2  
-**Stable tag:** 1.2.4  
+**Stable tag:** 1.2.5  
 **License:** GPLv3 or later  
 
 Adds a "Tabs for Page Builder" widget, which can be used in Page Builder by SiteOrigin editor.
@@ -16,8 +16,6 @@ The "Tabs for Page Builder" widget allows you to add multiple tabs with a tab na
 
 The front-end display is the same as the tabs in Bootstrap framework.
 
-[More details about this plugin can be found in this post](http://gregorcapuder.com/tabs-widget-for-page-builder/).
-
 Note: the front-end design is "bare bones", so only the default Bootstrap CSS is used. So you should style it to your own liking with custom CSS. Maybe we will add some custom skins in the future, but I can't make any promises.
 
 ## Installation ##
@@ -27,6 +25,12 @@ Upload the Tabs Widget for Page Builder plugin to your WordPress site, Activate 
 Once you activate it, the "Tabs Widget for Page Builder" widget will be available in your Page Builder editor.
 
 ## Changelog ##
+
+### 1.2.5 ###
+*25 December 2026*
+
+* Fixed blank tab content in themes that use Bootstrap 4. Tabs now switch without a fade effect.
+* Fixed the "Open Builder" button doing nothing in the Customizer.
 
 ### 1.2.4 ###
 *15 December 2026*

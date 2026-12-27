@@ -71,7 +71,7 @@ if ( ! class_exists( 'PT_Tabs_Widget' ) ) {
 
 					<div class="pt-tabs__content  tab-content">
 					<?php foreach ( $items as $item ) : ?>
-						<div class="tab-pane  fade<?php echo empty( $item['active'] ) ? '' : '  in  active'; ?>" id="tab-<?php echo esc_attr( $item['tab_id']  ); ?>" role="tabpanel">
+						<div class="tab-pane<?php echo empty( $item['active'] ) ? '' : '  in  active'; ?>" id="tab-<?php echo esc_attr( $item['tab_id']  ); ?>" role="tabpanel">
 							<?php echo siteorigin_panels_render( 'w'.$item['builder_id'], true, $item['panels_data'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Page Builder's rendered layout HTML. ?>
 						</div>
 					<?php endforeach; ?>
