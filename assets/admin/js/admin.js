@@ -192,7 +192,7 @@ _.extend( PTTabs.ListViews, {
 			}
 
 			// Setup the Page Builder layout builder
-			if(typeof jQuery.fn.soPanelsSetupBuilderWidget != 'undefined' && !jQuery('body').hasClass('wp-customizer')) {
+			if(typeof jQuery.fn.soPanelsSetupBuilderWidget != 'undefined') {
 				renderedItem.$( '.siteorigin-page-builder-widget' ).soPanelsSetupBuilderWidget();
 			}
 
